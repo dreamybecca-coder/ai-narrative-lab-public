@@ -78,3 +78,43 @@
     }
   });
 })();
+
+/* Scroll and interaction cues: progressive enhancement; content is never hidden by default. */
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const pathname = location.pathname.split('/').pop() || 'index.html';
+  const strong = new Set(['index.html', 'services.html', 'practice.html', 'projects.html']);
+  const selectors = {
+    'index.html': ['.hero-copy > .eyebrow','.hero-copy > h1','.hero-copy > .lead','.hero-actions','.demo-wrap','#focus .section-head','#focus .scenario-tile','.home-products .section-head','.home-product-grid > a','.project-preview .section-head','.project-entries > a','.organization-intro .section-head'],
+    'services.html': ['.inner-hero','.product-map .map-goal','.product-family','#support .section-head','#support .support-grid > *','#industries .section-head','#industries .scenario-tile'],
+    'practice.html': ['.inner-hero','#consumer .section-head','.scenario-detail','#manufacturing .section-head','.factory-detail'],
+    'projects.html': ['.inner-hero','.projects-content .section-label','.practice-row > article','.system-row > article','.explore > div:first-child','.factory-wall figure'],
+    'about.html': ['.inner-hero','.person-card','.contact .section-head','.contact-prompts > div','.contact-bottom'],
+    'approach.html': ['.inner-hero','.section-head','.closing'],
+    'insights.html': ['.inner-hero','.insight-card','.closing'],
+    'executive.html': ['.inner-hero','.section-head','.closing'],
+    'knowledge.html': ['.inner-hero','.section-head','.closing']
+  };
+  const list = selectors[pathname] || [];
+  const elements = [...new Set(list.flatMap(s => [...document.querySelectorAll(s)]))];
+  const animations = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const element = entry.target;
+      observer.unobserve(element);
+      const siblings = element.parentElement ? [...element.parentElement.children] : [];
+      const index = Math.max(0, siblings.indexOf(element));
+      const emphasis = strong.has(pathname) || element.closest('.contact');
+      const animation = element.animate([
+        {opacity: emphasis ? 0.32 : 0.72, transform: `translateY(${emphasis ? 18 : 7}px)`},
+        {opacity: 1, transform: 'translateY(0)'}
+      ], {duration: emphasis ? 560 : 350, delay: Math.min(index * 55, 165), easing: 'cubic-bezier(.2,.7,.2,1)'});
+      animations.add(animation);
+      animation.addEventListener('finish', () => animations.delete(animation), {once: true});
+    });
+  }, {threshold: 0.05, rootMargin: '0px 0px -4% 0px'});
+  elements.forEach(element => observer.observe(element));
+  reduced.addEventListener?.('change', event => { if (event.matches) { observer.disconnect(); animations.forEach(a => a.finish()); } });
+})();

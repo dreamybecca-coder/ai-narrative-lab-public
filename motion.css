@@ -1,0 +1,12 @@
+/* Motion is restrained for readers who request reduced movement. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .scenario-tile,.home-product-grid>a,.project-entries>a,.product-family,.projects-content .practice-row>article,.projects-content .system-row>article,.projects-content .factory-wall figure,.insight-card {transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+  .scenario-tile:hover,.home-product-grid>a:hover,.project-entries>a:hover,.product-family:hover,.projects-content .practice-row>article:hover,.projects-content .system-row>article:hover,.projects-content .factory-wall figure:hover {transform:translateY(-4px);box-shadow:0 12px 28px rgba(57,35,79,.09);border-color:#cdbce0}
+  .insight-card:hover {transform:translateX(4px)}
+  .factory-wall figure img{transition:transform .3s ease}
+  .factory-wall figure:hover img{transform:scale(1.035)}
+  .floating-contact{transition:transform .2s ease,box-shadow .2s ease}
+  .floating-contact:hover,.floating-contact:focus-visible{transform:translateY(-3px);box-shadow:0 9px 26px rgba(255,116,61,.38)}
+  .contact-email,.contact-bottom button{transition:transform .2s ease,color .2s ease}
+  .contact-email:hover,.contact-bottom button:hover{transform:translateY(-2px)}
+}
