@@ -62,6 +62,27 @@
   addEventListener('scroll', () => { if(!scheduled){scheduled = true; requestAnimationFrame(updateScroll);} }, {passive:true});
   updateScroll();
   top?.addEventListener('click', () => { scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'}); document.querySelector('.brand')?.focus({preventScroll:true}); });
+  const filmLink = document.querySelector('[data-film-open]');
+  const filmDialog = document.querySelector('[data-film-dialog]');
+  const film = filmDialog?.querySelector('video');
+  if (filmLink && film && typeof filmDialog.showModal === 'function') {
+    filmLink.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!film.getAttribute('src')) film.src = filmLink.href;
+      filmDialog.showModal();
+      film.play().catch(() => {}); // The native controls remain available when autoplay is blocked.
+    });
+    filmDialog.querySelector('[data-film-close]').addEventListener('click', () => filmDialog.close());
+    filmDialog.addEventListener('click', event => {
+      if (event.target === filmDialog) filmDialog.close();
+    });
+    filmDialog.addEventListener('close', () => {
+      film.pause();
+      filmLink.focus({preventScroll: true});
+    });
+  }
+
   document.querySelector('[data-copy-brief]')?.addEventListener('click', async event => {
     const text = '交流提纲\n称呼：\n公司与行业：\n企业规模：\n职位：\n联系方式：\n当前遇到的问题和具体例子：\n希望改善的结果：\n时间、资料或系统方面的限制（如有）：';
     const container = event.currentTarget.parentElement;
@@ -87,7 +108,7 @@
   const strong = new Set(['index.html', 'services.html', 'practice.html', 'projects.html']);
   const selectors = {
     'index.html': ['.hero-copy > .eyebrow','.hero-copy > h1','.hero-copy > .lead','.hero-actions','.demo-wrap','#focus .section-head','#focus .scenario-tile','.home-products .section-head','.home-product-grid > a','.project-preview .section-head','.project-entries > a','.organization-intro .section-head'],
-    'services.html': ['.inner-hero','.product-map .map-goal','.product-family','#support .section-head','#support .support-grid > *','#industries .section-head','#industries .scenario-tile'],
+    'services.html': ['.inner-hero','.product-map .map-goal','.product-family','.visual-copy','#support .section-head','#support .support-grid > *','#industries .section-head','#industries .scenario-tile'],
     'practice.html': ['.inner-hero','#consumer .section-head','.scenario-detail','#manufacturing .section-head','.factory-detail'],
     'projects.html': ['.inner-hero','.projects-content .section-label','.practice-row > article','.system-row > article','.explore > div:first-child','.factory-wall figure'],
     'about.html': ['.inner-hero','.person-card','.contact .section-head','.contact-prompts > div','.contact-bottom'],
