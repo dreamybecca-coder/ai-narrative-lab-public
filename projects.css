@@ -8,22 +8,22 @@
 
 .sections { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 22px; }
 .sections a, .case-detail summary { color: #66586d; font-size: 14px; }
-.sections a::after { content: '↓'; display: inline-block; color: var(--action-hover); margin-left: .6em; }
+.sections a::after { content: '↓'; display: inline-block; color: var(--action-fill); margin-left: .6em; }
 .sections a { padding: 5px 0; border-bottom: 1px solid #d6cdd3; }
 .sections a:is(:hover,:focus-visible,:active),
 .case-detail summary:is(:hover,:focus-visible,:active),
 .case-detail[open] summary,
 .projects-content .links a:is(:hover,:focus-visible,:active) {
   color: white;
-  background: var(--action-hover);
+  background: var(--action-fill);
   border-color: transparent;
   border-radius: 4px;
-  box-shadow: 4px 0 var(--action-hover), -4px 0 var(--action-hover);
+  box-shadow: 4px 0 var(--action-fill), -4px 0 var(--action-fill);
 }
 .sections a:is(:hover,:focus-visible,:active)::after,
 .case-detail summary:is(:hover,:focus-visible,:active)::after,
 .case-detail[open] summary::after { color: inherit; }
-.sections a:focus-visible, .case-detail summary:focus-visible { outline: 2px solid var(--action-hover); outline-offset: 4px; }
+.sections a:focus-visible, .case-detail summary:focus-visible { outline: 2px solid var(--action-fill); outline-offset: 4px; }
 [id="delivery"], [id="systems"], [id="explore"] { scroll-margin-top: 90px; }
 .projects-content .practice-row :is(.client-visual,.visual) { order: 0; height: clamp(220px,20vw,300px); margin: 10px 10px 0; }
 .projects-content .practice-row :is(.case-caption,.product-text) { order: 1; height: auto; min-height: 0; padding: 16px 20px 20px; }
@@ -31,7 +31,7 @@
 .case-detail { margin-top: 12px; }
 .case-detail summary { width: fit-content; min-height: 32px; display: flex; align-items: center; gap: .7em; cursor: pointer; list-style: none; }
 .case-detail summary::-webkit-details-marker { display: none; }
-.case-detail summary::after { content: '+'; color: var(--action-hover); }
+.case-detail summary::after { content: '+'; color: var(--action-fill); }
 .case-detail[open] summary::after { content: '−'; }
 @media (prefers-reduced-motion:no-preference) {
   .sections a::after { transition: transform .18s ease; }
