@@ -10,7 +10,19 @@
 .sections a, .case-detail summary { color: #66586d; font-size: 14px; }
 .sections a::after { content: '↓'; display: inline-block; color: var(--action-hover); margin-left: .6em; }
 .sections a { padding: 5px 0; border-bottom: 1px solid #d6cdd3; }
-.sections a:is(:hover,:focus-visible), .case-detail summary:is(:hover,:focus-visible), .case-detail[open] summary { color: #993b27; border-color: var(--action-hover); }
+.sections a:is(:hover,:focus-visible,:active),
+.case-detail summary:is(:hover,:focus-visible,:active),
+.case-detail[open] summary,
+.projects-content .links a:is(:hover,:focus-visible,:active) {
+  color: white;
+  background: var(--action-hover);
+  border-color: transparent;
+  border-radius: 4px;
+  box-shadow: 4px 0 var(--action-hover), -4px 0 var(--action-hover);
+}
+.sections a:is(:hover,:focus-visible,:active)::after,
+.case-detail summary:is(:hover,:focus-visible,:active)::after,
+.case-detail[open] summary::after { color: inherit; }
 .sections a:focus-visible, .case-detail summary:focus-visible { outline: 2px solid var(--action-hover); outline-offset: 4px; }
 [id="delivery"], [id="systems"], [id="explore"] { scroll-margin-top: 90px; }
 .projects-content .practice-row :is(.client-visual,.visual) { order: 0; height: clamp(220px,20vw,300px); margin: 10px 10px 0; }
