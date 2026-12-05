@@ -129,9 +129,9 @@
       const index = Math.max(0, siblings.indexOf(element));
       const emphasis = strong.has(pathname) || element.closest('.contact');
       const animation = element.animate([
-        {opacity: emphasis ? 0.32 : 0.72, transform: `translateY(${emphasis ? 18 : 7}px)`},
+        {opacity: emphasis ? 0.32 : 0.86, transform: `translateY(${emphasis ? 18 : 0}px)`},
         {opacity: 1, transform: 'translateY(0)'}
-      ], {duration: emphasis ? 560 : 350, delay: Math.min(index * 55, 165), easing: 'cubic-bezier(.2,.7,.2,1)'});
+      ], {duration: emphasis ? 560 : 220, delay: emphasis ? Math.min(index * 55, 165) : 0, easing: 'cubic-bezier(.2,.7,.2,1)'});
       animations.add(animation);
       animation.addEventListener('finish', () => animations.delete(animation), {once: true});
     });
