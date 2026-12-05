@@ -261,7 +261,7 @@ html:has(.visual-film[open]) { overflow: hidden; }
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.tab-list button:is(:hover, :focus-visible, :active, [aria-selected="true"]),
+.tab-list:where(:not(body[data-page="index"] .work-demo .tab-list)) button:is(:hover, :focus-visible, :active, [aria-selected="true"]),
 :is(.disclosure, .case-details) > summary:is(:hover, :focus-visible, :active),
 :is(.disclosure, .case-details)[open] > summary {
   color: white;
@@ -271,6 +271,16 @@ html:has(.visual-film[open]) { overflow: hidden; }
   padding-inline: 8px;
   border-radius: 6px;
 }
-.tab-list button:is(:hover, :focus-visible, :active, [aria-selected="true"]) .tab-index {
+.tab-list:where(:not(body[data-page="index"] .work-demo .tab-list)) button:is(:hover, :focus-visible, :active, [aria-selected="true"]) .tab-index {
   color: inherit;
+}
+
+/* The homepage demo uses a pale tab with a terracotta lower edge. */
+:where(body[data-page="index"] .work-demo) .tab-list button:hover {
+  background: #ffffff80;
+}
+:where(body[data-page="index"] .work-demo) .tab-list button[aria-selected="true"] {
+  color: var(--action-hover);
+  background: var(--peach);
+  box-shadow: inset 0 -2px var(--orange);
 }
